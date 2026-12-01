@@ -71,7 +71,7 @@ existing C# apps.
 → [Fiverr profile](https://www.fiverr.com/johnsmih23)
 
 ## License<img width="1166" height="753" alt="welcome" src="https://github.com/user-attachments/assets/98b1e2d7-c537-4590-ba99-e6535ba166b9" />
-<img width="1166" height="753" alt="mailbox" src="https://github.com/user-attachments/assets/34c3b138-d821-451a-a5a2-33de0dbede18" />
+
 
 
 MIT
