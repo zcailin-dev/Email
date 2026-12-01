@@ -1,4 +1,6 @@
 <img width="1166" height="753" alt="mailbox" src="https://github.com/user-attachments/assets/5a67d2d3-a36c-49c0-99ee-4f85dcd0f9c0" />
+<img width="1166" height="753" alt="welcome" src="https://github.com/user-attachments/assets/98b1e2d7-c537-4590-ba99-e6535ba166b9" />
+
 # MailClient — WinUI 3 IMAP mail client
 
 A desktop mail client built with **C# / .NET 8 / WinUI 3**. Logs in with an email
@@ -70,8 +72,7 @@ existing C# apps.
 
 → [Fiverr profile](https://www.fiverr.com/johnsmih23)
 
-## License<img width="1166" height="753" alt="welcome" src="https://github.com/user-attachments/assets/98b1e2d7-c537-4590-ba99-e6535ba166b9" />
-
+## License
 
 
 MIT
