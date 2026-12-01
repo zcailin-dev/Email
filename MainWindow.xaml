@@ -1,0 +1,293 @@
+<Window
+    x:Class="Email.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Email.Models"
+    Title="灵信邮箱">
+
+    <Grid>
+        <!-- 背景 -->
+        <Grid.Background>
+            <ImageBrush ImageSource="ms-appx:///Assets/welcome-bg.jpg"
+                        Stretch="UniformToFill"
+                        Opacity="0.92" />
+        </Grid.Background>
+
+        <!-- ============ 欢迎层 ============ -->
+        <Grid x:Name="WelcomePanel">
+            <Border Width="500"
+                    Padding="40,34"
+                    CornerRadius="10"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+
+                <!-- 两步向导：外层裁剪，横向滑动 -->
+                <Grid x:Name="Steps">
+                    <Grid.ChildrenTransitions>
+                        <TransitionCollection />
+                    </Grid.ChildrenTransitions>
+
+                    <!-- 第一步：服务商 + 邮箱 -->
+                    <Grid x:Name="StepAccount">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="AccountTransform" X="0" />
+                        </Grid.RenderTransform>
+
+                        <StackPanel Spacing="18">
+                            <TextBlock Text="欢迎使用 灵信邮箱"
+                                       FontSize="22"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="选择邮箱服务商" FontSize="12" Opacity="0.7" />
+                                <StackPanel Orientation="Horizontal" Spacing="16">
+
+                                    <RadioButton x:Name="ProvQQ" GroupName="Prov" Tag="QQ"
+                                                 Checked="Provider_Checked">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Grid Width="26" Height="26">
+                                                <Ellipse Fill="#12B7F5" />
+                                                <TextBlock Text="QQ" FontSize="9" FontWeight="SemiBold"
+                                                           Foreground="White"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Text="QQ 邮箱" FontSize="13" />
+                                        </StackPanel>
+                                    </RadioButton>
+
+                                    <RadioButton x:Name="Prov163" GroupName="Prov" Tag="163"
+                                                 Checked="Provider_Checked">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Grid Width="26" Height="26">
+                                                <Ellipse Fill="#E4393C" />
+                                                <TextBlock Text="163" FontSize="8" FontWeight="SemiBold"
+                                                           Foreground="White"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Text="163" FontSize="13" />
+                                        </StackPanel>
+                                    </RadioButton>
+
+                                    <RadioButton x:Name="Prov126" GroupName="Prov" Tag="126"
+                                                 Checked="Provider_Checked">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Grid Width="26" Height="26">
+                                                <Ellipse Fill="#1E88E5" />
+                                                <TextBlock Text="126" FontSize="8" FontWeight="SemiBold"
+                                                           Foreground="White"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Text="126" FontSize="13" />
+                                        </StackPanel>
+                                    </RadioButton>
+
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBox x:Name="EmailInput"
+                                     Header="邮箱账号"
+                                     PlaceholderText="example@qq.com"
+                                     TextChanged="Account_Changed" />
+
+                            <TextBlock x:Name="AccountHint"
+                                       Text="填好邮箱后点「下一步」"
+                                       FontSize="12"
+                                       Opacity="0.6" />
+
+                            <Button x:Name="NextBtn"
+                                    Content="下一步"
+                                    MinWidth="104"
+                                    HorizontalAlignment="Right"
+                                    IsEnabled="False"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Click="Next_Click" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 第二步：授权码 -->
+                    <Grid x:Name="StepAuth" Opacity="0">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="AuthTransform" X="80" />
+                        </Grid.RenderTransform>
+
+                        <StackPanel Spacing="16">
+                            <HyperlinkButton Content="← 换个邮箱"
+                                             Padding="0"
+                                             FontSize="12"
+                                             Click="Back_Click" />
+
+                            <TextBlock Text="输入授权码"
+                                       FontSize="22"
+                                       FontWeight="SemiBold" />
+
+                            <TextBlock x:Name="AuthSubtitle"
+                                       FontSize="13"
+                                       Opacity="0.7"
+                                       TextWrapping="Wrap" />
+
+                            <PasswordBox x:Name="AuthInput"
+                                         Header="授权码"
+                                         PlaceholderText="邮箱设置里生成的授权码"
+                                         PasswordRevealMode="Peek"
+                                         PasswordChanged="Auth_Changed" />
+
+                            <HyperlinkButton Content="怎么获取授权码？"
+                                             Padding="0"
+                                             FontSize="12"
+                                             Click="ToggleAuthHelp_Click" />
+
+                            <InfoBar x:Name="AuthHelp"
+                                     IsOpen="False"
+                                     IsClosable="False"
+                                     Severity="Informational"
+                                     Title="获取授权码"
+                                     Message="登录网页版邮箱 → 设置 → 账户 → 开启 IMAP/SMTP 服务 → 生成授权码（不是登录密码）" />
+
+                            <Button x:Name="LoginBtn"
+                                    Content="登录"
+                                    MinWidth="104"
+                                    HorizontalAlignment="Right"
+                                    IsEnabled="False"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Click="Login_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ============ 主界面 ============ -->
+        <Grid x:Name="MainPanel" Visibility="Collapsed"
+              Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Background="{ThemeResource LayerFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="16,10">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="灵信邮箱"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText"
+                               VerticalAlignment="Center"
+                               Opacity="0.7"
+                               FontSize="12" />
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ListView x:Name="MailList"
+                          SelectionMode="Single"
+                          SelectionChanged="MailList_SelectionChanged">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MailItem">
+                            <Grid Padding="4,10" RowSpacing="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind FromName}"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind Date}"
+                                               Opacity="0.6"
+                                               FontSize="12" />
+                                </Grid>
+
+                                <TextBlock Grid.Row="1"
+                                           Text="{x:Bind Subject}"
+                                           TextTrimming="CharacterEllipsis" />
+
+                                <TextBlock Grid.Row="2"
+                                           Text="{x:Bind Preview}"
+                                           Opacity="0.65"
+                                           FontSize="12"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Padding="24,18"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1,0,0,1">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Name="DetailSubject"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap" />
+
+                            <Grid ColumnSpacing="8" RowSpacing="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="发件人" Opacity="0.6" FontSize="12" />
+                                <TextBlock x:Name="DetailFrom" Grid.Column="1" FontSize="12" />
+
+                                <TextBlock Grid.Row="1" Text="收件人" Opacity="0.6" FontSize="12" />
+                                <TextBlock x:Name="DetailTo" Grid.Row="1" Grid.Column="1" FontSize="12" />
+
+                                <TextBlock Grid.Row="2" Text="时间" Opacity="0.6" FontSize="12" />
+                                <TextBlock x:Name="DetailDate" Grid.Row="2" Grid.Column="1" FontSize="12" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1"
+                                  Padding="24,18"
+                                  BorderThickness="1,0,0,0"
+                                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                        <TextBlock x:Name="DetailBody"
+                                   FontSize="14"
+                                   LineHeight="24"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True" />
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

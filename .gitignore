@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+AppPackages/
+*.user
+*.suo
+*.pfx
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
